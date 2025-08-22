@@ -26,11 +26,11 @@ class Intro extends StatelessWidget {
               style: textStyle(
                 fontSize: 32,
                 fontFamily: "Rubik",
-                color: colorSelected != ColorSeed.white
-                    ? themeMode == ThemeMode.light
-                        ? Theme.of(context).colorScheme.inversePrimary
-                        : Theme.of(context).colorScheme.primaryFixed
-                    : const Color.fromARGB(255, 255, 20, 71),
+                // color: colorSelected != ColorSeed.white
+                //     ? themeMode == ThemeMode.light
+                //         ? Theme.of(context).colorScheme.inversePrimary
+                //         : Theme.of(context).colorScheme.primaryFixed
+                //     : const Color.fromARGB(255, 255, 20, 71),
                 wght: 450,
               ),
             ),

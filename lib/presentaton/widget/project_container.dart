@@ -22,7 +22,7 @@ class ProjectContainer extends StatelessWidget {
       flex: 5,
       child: Container(
         decoration: BoxDecoration(
-          gradient: themeMode == ThemeMode.dark
+          gradient: Theme.of(context).brightness == Brightness.dark
               ? null
               : RadialGradient(
                   colors: [
