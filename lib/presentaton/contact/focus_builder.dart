@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class FocusNodeBuilder extends StatefulWidget {
   const FocusNodeBuilder({required this.builder, required this.focusNode, super.key});
-  final Widget Function(BuildContext context, bool hasFocus) builder;
+  final Widget Function(BuildContext context,{ bool hasFocus}) builder;
   final FocusNode focusNode;
 
   @override
@@ -34,5 +34,5 @@ class _FocusNodeBuilderState extends State<FocusNodeBuilder> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(context, hasFocus);
+  Widget build(BuildContext context) => widget.builder(context, hasFocus: hasFocus);
 }

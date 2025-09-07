@@ -23,12 +23,7 @@ class Footer extends StatelessWidget {
       valueListenable: isFooterVisiblex,
       builder: (context, isFooterVisible, child) => VisibilityDetector(
         onVisibilityChanged: (info) {
-          if (info.visibleFraction >= 0.1) {
-            isFooterVisiblex.value = true;
-            // bgColorx.value = true;
-          } else {
-            isFooterVisiblex.value = false;
-          }
+          isFooterVisiblex.value = info.visibleFraction >= 0.1;
         },
         key: const ValueKey("footer"),
         child: SizedBox(
@@ -207,34 +202,36 @@ class LowerStripes extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Stack(
-        children: [
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.onPrimaryFixed,
-            duration: Durations.extralong2,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .14,
-          ),
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.onPrimaryFixed,
-            duration: Durations.extralong3,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .27,
-          ),
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.onPrimaryFixed,
-            duration: Durations.extralong4,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .4,
-          ),
-        ],
-      );
+  Widget build(BuildContext context) => ValueListenableBuilder(
+      valueListenable: isFooterVisiblex,
+      builder: (context, isFooterVisible, child) => Stack(
+            children: [
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.onPrimaryFixed,
+                duration: Durations.extralong2,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .14,
+              ),
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.onPrimaryFixed,
+                duration: Durations.extralong3,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .27,
+              ),
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.onPrimaryFixed,
+                duration: Durations.extralong4,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .4,
+              ),
+            ],
+          ));
 }
 
 class UpperStipes extends StatelessWidget {
@@ -243,41 +240,43 @@ class UpperStipes extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Stack(
-        children: [
-          AnimatedContainer(
-            alignment: Alignment.topRight,
-            color: Theme.of(context).colorScheme.primaryFixed,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            duration: Durations.medium2,
-            width: isFooterVisiblex.value ? screenWidth : 10,
-            height: screenHeight * .15,
-          ),
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.primaryFixed,
-            duration: Durations.medium4,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .3,
-          ),
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.primaryFixed,
-            duration: Durations.long2,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .45,
-          ),
-          AnimatedContainer(
-            color: Theme.of(context).colorScheme.primaryFixed,
-            duration: Durations.long4,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
-            width: isFooterVisiblex.value ? screenWidth : 0,
-            height: screenHeight * .6,
-          ),
-        ],
-      );
+  Widget build(BuildContext context) => ValueListenableBuilder(
+      valueListenable: isFooterVisiblex,
+      builder: (context, isFooterVisible, child) => Stack(
+            children: [
+              AnimatedContainer(
+                alignment: Alignment.topRight,
+                color: Theme.of(context).colorScheme.primaryFixed,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                duration: Durations.medium2,
+                width: isFooterVisible ? screenWidth : 10,
+                height: screenHeight * .15,
+              ),
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.primaryFixed,
+                duration: Durations.medium4,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .3,
+              ),
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.primaryFixed,
+                duration: Durations.long2,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .45,
+              ),
+              AnimatedContainer(
+                color: Theme.of(context).colorScheme.primaryFixed,
+                duration: Durations.long4,
+                margin: EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                width: isFooterVisible ? screenWidth : 0,
+                height: screenHeight * .6,
+              ),
+            ],
+          ));
 }

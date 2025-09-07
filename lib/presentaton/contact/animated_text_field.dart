@@ -80,7 +80,7 @@ class AnimatedUnderline extends StatelessWidget {
           color: theme.colorScheme.secondary.withAlpha(35),
         ),
         FocusNodeBuilder(
-          builder: (BuildContext context, bool hasFocus) => AnimatedContainer(
+          builder: (context, {hasFocus = false}) => AnimatedContainer(
             duration: Durations.long2,
             height: 2,
             width: hasFocus ? width : 0,

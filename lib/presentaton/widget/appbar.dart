@@ -12,9 +12,9 @@ import '../work/work.dart';
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({
     super.key,
-  }) : preferredSize = const Size.fromHeight(70);
+  });
   @override
-  final Size preferredSize;
+  Size get preferredSize => const Size.fromHeight(70);
 
   static const headeritalic = TextStyle(
       // color: Colors.white,

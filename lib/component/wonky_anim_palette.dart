@@ -20,6 +20,7 @@ import 'wonky_char.dart';
 // See a list of variable fonts in the Google Fonts lineup, along with
 // an enumeration of variable font axes at https://fonts.google.com/variablefonts
 
+// ignore: avoid_classes_with_only_static_members
 class WonkyAnimPalette {
   const WonkyAnimPalette();
   static const Curve defaultCurve = Curves.easeInOut;

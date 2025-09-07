@@ -121,14 +121,8 @@ class CircularClipper extends CustomClipper<Path> {
   final Offset center;
 
   @override
-  Path getClip(Size size) {
-    // This creates a circular path that will be used to clip the widget.
-    return Path()..addOval(Rect.fromCircle(radius: radius, center: center));
-  }
+  Path getClip(Size size) => Path()..addOval(Rect.fromCircle(radius: radius, center: center));
 
   @override
-  bool shouldReclip(covariant CircularClipper oldClipper) {
-    // Only reclip if the radius or center has changed for better performance.
-    return oldClipper.radius != radius || oldClipper.center != center;
-  }
+  bool shouldReclip(covariant CircularClipper oldClipper) => oldClipper.radius != radius || oldClipper.center != center;
 }

@@ -8,11 +8,13 @@ import '../../widget/color_line.dart';
 import 'fotter.dart';
 import 'lhome.dart';
 
+final ScrollController scrollController = ScrollController();
+
 class Home extends StatefulWidget {
   const Home({required this.useLightMode, required this.colorSelected, required this.handleBrightnessChange, required this.handleColorSelect, super.key});
   final bool useLightMode;
   final ColorSeed colorSelected;
-  final void Function(bool useLightMode) handleBrightnessChange;
+  final void Function({bool useLightMode}) handleBrightnessChange;
   final void Function(int value) handleColorSelect;
 
   @override
@@ -20,8 +22,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final GlobalKey<ScaffoldState> key = GlobalKey<ScaffoldState>();
-  final ScrollController scrollController = ScrollController();
   @override
   void initState() {
     scrollController.addListener(() {
@@ -44,7 +44,6 @@ class _HomeState extends State<Home> {
     theme = Theme.of(context);
     colorScheme = theme.colorScheme;
     return Scaffold(
-        key: key,
         extendBody: true,
         extendBodyBehindAppBar: true,
         appBar: const HomeAppBar(),

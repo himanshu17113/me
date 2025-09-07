@@ -22,49 +22,53 @@ class Projects extends StatelessWidget {
           children: [
             Builder(
                 builder: (context) => StatefulBuilder(
-                      builder: (context, setState) => VisibilityDetector(
-                          key: const ValueKey(" projects"),
-                          onVisibilityChanged: (info) {
-                            if (visibily1 != (info.visibleFraction * 100).toInt()) setState(() => visibily1 = (info.visibleFraction * 100).toInt());
-                          },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AnimatedContainer(
-                                duration: Durations.medium1,
-                                width: visibily1 < 20
-                                    ? 0
-                                    : screenWidth > 1000
-                                        ? screenWidth * .35
-                                        : screenWidth * 0.5,
-                                alignment: Alignment.center,
-                                decoration:
-                                    BoxDecoration(color: colorScheme.primaryContainer, borderRadius: const BorderRadius.horizontal(right: Radius.circular(36))),
-                                child: Text(
-                                  "My Projects",
-                                  maxLines: 1,
-                                  style: textStyle(
-                                    color: colorScheme.onPrimaryContainer,
-                                    fontSize: 52,
-                                    fontFamily: "noe",
-                                    wght: 1200,
+                      builder: (context, setState) {
+                        theme = Theme.of(context);
+                        colorScheme = theme.colorScheme;
+                        return VisibilityDetector(
+                            key: const Key("projects"),
+                            onVisibilityChanged: (info) {
+                              if (visibily1 != (info.visibleFraction * 100).toInt()) setState(() => visibily1 = (info.visibleFraction * 100).toInt());
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AnimatedContainer(
+                                  duration: Durations.medium1,
+                                  width: visibily1 < 20
+                                      ? 0
+                                      : screenWidth > 1000
+                                          ? screenWidth * .35
+                                          : screenWidth * 0.5,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                      color: colorScheme.primaryContainer, borderRadius: const BorderRadius.horizontal(right: Radius.circular(36))),
+                                  child: Text(
+                                    "My Projects",
+                                    maxLines: 1,
+                                    style: textStyle(
+                                      color: colorScheme.onPrimaryContainer,
+                                      fontSize: 52,
+                                      fontFamily: "noe",
+                                      wght: 1200,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              ProjectContainer(
-                                isVisble: visibily1 > 50,
-                                lightColor: colorScheme.inversePrimary,
-                                darkColor: colorScheme.secondaryFixed,
-                                projectImage: 'assets/images/profile.png',
-                                projectDetails: '',
-                              ),
-                            ],
-                          )),
+                                ProjectContainer(
+                                  isVisble: visibily1 > 50,
+                                  lightColor: colorScheme.inversePrimary,
+                                  darkColor: colorScheme.secondaryFixed,
+                                  projectImage: 'assets/images/profile.png',
+                                  projectDetails: '',
+                                ),
+                              ],
+                            ));
+                      },
                     )),
             Builder(
                 builder: (context) => StatefulBuilder(
                       builder: (context, setState) => VisibilityDetector(
-                          key: const ValueKey("projects2"),
+                          key: const Key("projects2"),
                           onVisibilityChanged: (info) {
                             if (visibily2 != (info.visibleFraction * 100).toInt()) setState(() => visibily2 = (info.visibleFraction * 100).toInt());
                           },
@@ -91,7 +95,7 @@ class Projects extends StatelessWidget {
             Builder(
                 builder: (context) => StatefulBuilder(
                       builder: (context, setState) => VisibilityDetector(
-                          key: const ValueKey("projects3"),
+                          key: const Key("projects3"),
                           onVisibilityChanged: (info) {
                             if (visibily3 != (info.visibleFraction * 100).toInt()) setState(() => visibily3 = (info.visibleFraction * 100).toInt());
                           },

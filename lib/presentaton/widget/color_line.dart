@@ -14,7 +14,7 @@ class ColorLine extends StatelessWidget {
     super.key,
   });
   final ColorSeed colorSelected;
-  final void Function(bool useLightMode) handleBrightnessChange;
+  final void Function({bool useLightMode}) handleBrightnessChange;
   final void Function(int value) handleColorSelect;
 
   @override
@@ -43,7 +43,7 @@ class ColorLine extends StatelessWidget {
                   maintainAnimation: true,
                   child: const LightBulb(),
                 ),
-                Positioned(bottom: isLight ? 10 : 0, child: IconButton(onPressed: () => handleBrightnessChange(!isLight), icon: const Icon(Icons.light))),
+                Positioned(bottom: isLight ? 10 : 0, child: IconButton(onPressed: () => handleBrightnessChange(useLightMode: !isLight), icon: const Icon(Icons.light))),
               ],
             ),
           ),

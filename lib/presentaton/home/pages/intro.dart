@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../../../const.dart';
-import '../../../constants.dart';
-import '../../../main.dart';
 import '../../../typo.dart';
 import '../../../util/buttons/buttons.dart';
 import '../../widget/animated_hover_link.dart';
