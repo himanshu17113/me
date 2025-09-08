@@ -26,7 +26,12 @@ class ProjectContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final projectImage = Expanded(flex: 5, child: Visual(lightColor: lightColor, darkColor: darkColor, padding: EdgeInsets.all(screenWidth * .02)));
+    final projectImage = Expanded(
+        flex: 5,
+        child: Visual(
+          lightColor: lightColor,
+          darkColor: darkColor,
+        ));
     final aboutProject = Expanded(
       flex: 3,
       child: Container(
@@ -78,7 +83,7 @@ class ProjectContainer extends StatelessWidget {
   }
 }
 
-const spcing = 45.0;
+const width = 160.0;
 // A constant used to create a rounded superellipse border shape.
 const double kSuperellipseRadius = 56.0;
 
@@ -87,15 +92,11 @@ class Visual extends StatelessWidget {
   const Visual({
     required this.lightColor,
     required this.darkColor,
-    this.padding = EdgeInsets.zero, // The new padding variable
     super.key,
   });
 
   final Color lightColor;
   final Color darkColor;
-
-  /// The padding to apply around the grid. Defaults to EdgeInsets.zero.
-  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -117,21 +118,27 @@ class Visual extends StatelessWidget {
         ),
         // The TwoDimensionalGridView is now the child of the Container.
         child: TwoDimensionalGridView(
-          padding: padding, // Pass the padding down to the grid view.
           cacheExtent: 1000,
-          runSpacing: 0,
-          spacing: spcing,
           diagonalDragBehavior: DiagonalDragBehavior.free,
+          padding: EdgeInsets.fromLTRB(20, 60, 20, 20),
           delegate: TwoDimensionalChildBuilderDelegate(
-            maxXIndex: 2,
-            maxYIndex: 1,
+            maxXIndex: 3,
+            maxYIndex: 0,
             builder: (BuildContext context, ChildVicinity vicinity) {
-              
               return Container(
-                width: spcing * 4,
-                height: spcing * 4 * 2.17173913,
+                margin: vicinity.xIndex.isEven ? EdgeInsets.only(top: 171.8) : null,
+                width: width,
+                height: width * 2.17173913,
                 color: Colors.amberAccent,
-                child: Center(child: Text('Row ${vicinity.yIndex}: Column ${vicinity.xIndex}')),
+                child: Column(
+                  children: List.generate(10, (index) {
+                    return Container(
+                      width: width,
+                      height: width * .217173913,
+                      color: Color.from(alpha: index * 0.1, red: index * 0.1, green: index * 0.1, blue: index * 0.1),
+                    );
+                  }),
+                ),
               );
             },
           ),
@@ -139,18 +146,15 @@ class Visual extends StatelessWidget {
       );
 }
 
-/// A custom scroll view that arranges children in a two-dimensional grid.
 class TwoDimensionalGridView extends TwoDimensionalScrollView {
   const TwoDimensionalGridView({
-    required TwoDimensionalChildBuilderDelegate delegate,
-    this.padding = EdgeInsets.zero,
     super.key,
     super.primary,
     super.mainAxis = Axis.vertical,
     super.verticalDetails = const ScrollableDetails.vertical(),
     super.horizontalDetails = const ScrollableDetails.horizontal(),
-    this.spacing = 0.0,
-    this.runSpacing = 0.0,
+    required TwoDimensionalChildBuilderDelegate delegate,
+    this.padding, // *** ADDED PADDING PROPERTY ***
     super.cacheExtent,
     super.diagonalDragBehavior = DiagonalDragBehavior.none,
     super.dragStartBehavior = DragStartBehavior.start,
@@ -158,68 +162,61 @@ class TwoDimensionalGridView extends TwoDimensionalScrollView {
     super.clipBehavior = Clip.hardEdge,
   }) : super(delegate: delegate);
 
-  /// The padding to apply around the grid content.
-  final EdgeInsets padding;
-  final double spacing;
-  final double runSpacing;
+  // *** ADDED PADDING FIELD ***
+  final EdgeInsets? padding;
 
   @override
   Widget buildViewport(
     BuildContext context,
     ViewportOffset verticalOffset,
     ViewportOffset horizontalOffset,
-  ) =>
-      TwoDimensionalGridViewport(
-        horizontalOffset: horizontalOffset,
-        horizontalAxisDirection: horizontalDetails.direction,
-        verticalOffset: verticalOffset,
-        verticalAxisDirection: verticalDetails.direction,
-        mainAxis: mainAxis,
-        delegate: delegate as TwoDimensionalChildBuilderDelegate,
-        padding: padding,
-        spacing: spacing,
-        runSpacing: runSpacing,
-        cacheExtent: cacheExtent,
-        clipBehavior: clipBehavior,
-      );
+  ) {
+    return TwoDimensionalGridViewport(
+      horizontalOffset: horizontalOffset,
+      horizontalAxisDirection: horizontalDetails.direction,
+      verticalOffset: verticalOffset,
+      verticalAxisDirection: verticalDetails.direction,
+      mainAxis: mainAxis,
+      delegate: delegate as TwoDimensionalChildBuilderDelegate,
+      padding: padding, // *** PASS PADDING TO VIEWPORT ***
+      cacheExtent: cacheExtent,
+      clipBehavior: clipBehavior,
+    );
+  }
 }
 
-/// The viewport for the two-dimensional grid, responsible for building the render object.
 class TwoDimensionalGridViewport extends TwoDimensionalViewport {
   const TwoDimensionalGridViewport({
+    super.key,
     required super.verticalOffset,
     required super.verticalAxisDirection,
     required super.horizontalOffset,
     required super.horizontalAxisDirection,
     required TwoDimensionalChildBuilderDelegate super.delegate,
     required super.mainAxis,
-    this.padding = EdgeInsets.zero,
-    super.key,
-    this.spacing = 0.0,
-    this.runSpacing = 0.0,
+    this.padding, // *** ADDED PADDING PROPERTY ***
     super.cacheExtent,
     super.clipBehavior = Clip.hardEdge,
   });
 
-  final EdgeInsets padding;
-  final double spacing;
-  final double runSpacing;
+  // *** ADDED PADDING FIELD ***
+  final EdgeInsets? padding;
 
   @override
-  RenderTwoDimensionalViewport createRenderObject(BuildContext context) => RenderTwoDimensionalGridViewport(
-        horizontalOffset: horizontalOffset,
-        horizontalAxisDirection: horizontalAxisDirection,
-        verticalOffset: verticalOffset,
-        verticalAxisDirection: verticalAxisDirection,
-        mainAxis: mainAxis,
-        delegate: delegate as TwoDimensionalChildBuilderDelegate,
-        childManager: context as TwoDimensionalChildManager,
-        padding: padding,
-        spacing: spacing,
-        runSpacing: runSpacing,
-        cacheExtent: cacheExtent,
-        clipBehavior: clipBehavior,
-      );
+  RenderTwoDimensionalViewport createRenderObject(BuildContext context) {
+    return RenderTwoDimensionalGridViewport(
+      horizontalOffset: horizontalOffset,
+      horizontalAxisDirection: horizontalAxisDirection,
+      verticalOffset: verticalOffset,
+      verticalAxisDirection: verticalAxisDirection,
+      mainAxis: mainAxis,
+      delegate: delegate as TwoDimensionalChildBuilderDelegate,
+      childManager: context as TwoDimensionalChildManager,
+      padding: padding, // *** PASS PADDING TO RENDER OBJECT ***
+      cacheExtent: cacheExtent,
+      clipBehavior: clipBehavior,
+    );
+  }
 
   @override
   void updateRenderObject(
@@ -233,15 +230,12 @@ class TwoDimensionalGridViewport extends TwoDimensionalViewport {
       ..verticalAxisDirection = verticalAxisDirection
       ..mainAxis = mainAxis
       ..delegate = delegate
-      ..padding = padding
-      ..spacing = spacing
-      ..runSpacing = runSpacing
+      ..padding = padding // *** UPDATE PADDING ON RENDER OBJECT ***
       ..cacheExtent = cacheExtent
       ..clipBehavior = clipBehavior;
   }
 }
 
-/// The render object that handles the layout and painting of the grid.
 class RenderTwoDimensionalGridViewport extends RenderTwoDimensionalViewport {
   RenderTwoDimensionalGridViewport({
     required super.horizontalOffset,
@@ -251,105 +245,92 @@ class RenderTwoDimensionalGridViewport extends RenderTwoDimensionalViewport {
     required TwoDimensionalChildBuilderDelegate delegate,
     required super.mainAxis,
     required super.childManager,
-    EdgeInsets padding = EdgeInsets.zero,
-    double spacing = 0.0,
-    double runSpacing = 0.0,
+    EdgeInsets? padding, // *** ADDED PADDING PROPERTY ***
     super.cacheExtent,
     super.clipBehavior = Clip.hardEdge,
   })  : _padding = padding,
-        _spacing = spacing,
-        _runSpacing = runSpacing,
         super(delegate: delegate);
 
-  EdgeInsets _padding;
-  double _spacing;
-  double _runSpacing;
-
-  EdgeInsets get padding => _padding;
-  set padding(EdgeInsets value) {
-    if (_padding != value) {
-      _padding = value;
-      markNeedsLayout();
+  // *** ADDED PADDING GETTER/SETTER ***
+  EdgeInsets? get padding => _padding;
+  EdgeInsets? _padding;
+  set padding(EdgeInsets? value) {
+    if (_padding == value) {
+      return;
     }
-  }
-
-  double get spacing => _spacing;
-  set spacing(double value) {
-    if (_spacing != value) {
-      _spacing = value;
-      markNeedsLayout();
-    }
-  }
-
-  double get runSpacing => _runSpacing;
-  set runSpacing(double value) {
-    if (_runSpacing != value) {
-      _runSpacing = value;
-      markNeedsLayout();
-    }
+    _padding = value;
+    markNeedsLayout();
   }
 
   @override
   void layoutChildSequence() {
+    // *** MODIFIED THIS METHOD TO ACCOUNT FOR PADDING ***
     final double horizontalPixels = horizontalOffset.pixels;
     final double verticalPixels = verticalOffset.pixels;
     final double viewportWidth = viewportDimension.width + cacheExtent;
     final double viewportHeight = viewportDimension.height + cacheExtent;
     final TwoDimensionalChildBuilderDelegate builderDelegate = delegate as TwoDimensionalChildBuilderDelegate;
 
+    // Resolve padding based on text direction
+    final EdgeInsets resolvedPadding = _padding ?? EdgeInsets.zero;
+
+    const double tileWidth = width * 1.2;
+    const double tileHeight = width * 2.17173913 * 1.2;
+
     final int maxRowIndex = builderDelegate.maxYIndex!;
     final int maxColumnIndex = builderDelegate.maxXIndex!;
 
-    const double itemWidth = spcing * 4;
-    const double itemHeight = itemWidth * 2.17173913;
-    final double totalItemWidth = itemWidth + spacing;
-    final double totalItemHeight = itemHeight + runSpacing;
+    // Adjust the pixel offsets for layout calculation by the padding amount
+    final double effectiveHorizontalPixels = horizontalPixels - resolvedPadding.left;
+    final double effectiveVerticalPixels = verticalPixels - resolvedPadding.top;
 
-    // Adjust scroll offsets to account for padding. This treats the padded area
-    // as part of the scrollable extent but lays out children inside it.
-    final double paddedHorizontalPixels = horizontalPixels - padding.left;
-    final double paddedVerticalPixels = verticalPixels - padding.top;
-
-    // Calculate the visible range of children, accounting for the padding offset.
-    final int leadingColumn = math.max(0, (paddedHorizontalPixels / totalItemWidth).floor());
-    final int leadingRow = math.max(0, (paddedVerticalPixels / totalItemHeight).floor());
+    final int leadingColumn = math.max((effectiveHorizontalPixels / tileWidth).floor(), 0);
+    final int leadingRow = math.max((effectiveVerticalPixels / tileHeight).floor(), 0);
     final int trailingColumn = math.min(
+      ((effectiveHorizontalPixels + viewportWidth) / tileWidth).ceil(),
       maxColumnIndex,
-      ((paddedHorizontalPixels + viewportWidth) / totalItemWidth).ceil(),
     );
     final int trailingRow = math.min(
+      ((effectiveVerticalPixels + viewportHeight) / tileHeight).ceil(),
       maxRowIndex,
-      ((paddedVerticalPixels + viewportHeight) / totalItemHeight).ceil(),
     );
 
-    // Layout the visible children.
-    double xLayoutOffset = padding.left + (leadingColumn * totalItemWidth) - horizontalOffset.pixels;
+    // The first child's offset is its position in the grid, minus the scroll offset, plus the padding.
+    double xLayoutOffset = (leadingColumn * tileWidth) - horizontalPixels + resolvedPadding.left;
     for (int column = leadingColumn; column <= trailingColumn; column++) {
-      double yLayoutOffset = padding.top + (leadingRow * totalItemHeight) - verticalOffset.pixels;
+      double yLayoutOffset = (leadingRow * tileHeight) - verticalPixels + resolvedPadding.top;
       for (int row = leadingRow; row <= trailingRow; row++) {
-        final ChildVicinity vicinity = ChildVicinity(xIndex: column, yIndex: row);
+        final ChildVicinity vicinity = ChildVicinity(
+          xIndex: column,
+          yIndex: row,
+        );
         final RenderBox child = buildOrObtainChildFor(vicinity)!;
         child.layout(constraints.loosen());
 
         parentDataOf(child).layoutOffset = Offset(xLayoutOffset, yLayoutOffset);
-        yLayoutOffset += totalItemHeight;
+        yLayoutOffset += tileHeight;
       }
-      xLayoutOffset += totalItemWidth;
+      xLayoutOffset += tileWidth;
     }
 
-    // Calculate the total scroll extent including the content and padding.
-    final double horizontalContentExtent = (itemWidth * (maxColumnIndex + 1)) + (spacing * maxColumnIndex);
-    final double horizontalExtent = horizontalContentExtent + padding.horizontal;
-    horizontalOffset.applyContentDimensions(
-      0.0,
-      clampDouble(horizontalExtent - viewportDimension.width, 0.0, double.infinity),
-    );
-
-    final double verticalContentExtent = (itemHeight * (maxRowIndex + 1)) + (runSpacing * maxRowIndex);
-    final double verticalExtent = verticalContentExtent + padding.vertical;
+    // Adjust the scroll extents by the total padding
+    final double verticalExtent = tileHeight * (maxRowIndex + 1) + resolvedPadding.vertical;
     verticalOffset.applyContentDimensions(
       0.0,
-      clampDouble(verticalExtent - viewportDimension.height, 0.0, double.infinity),
+      clampDouble(
+        verticalExtent - viewportDimension.height,
+        0.0,
+        double.infinity,
+      ),
+    );
+    final double horizontalExtent = tileWidth * (maxColumnIndex + 1) + resolvedPadding.horizontal;
+    horizontalOffset.applyContentDimensions(
+      0.0,
+      clampDouble(
+        horizontalExtent - viewportDimension.width,
+        0.0,
+        double.infinity,
+      ),
     );
   }
 }
