@@ -25,7 +25,7 @@ class Footer extends StatelessWidget {
         onVisibilityChanged: (info) {
           isFooterVisiblex.value = info.visibleFraction >= 0.1;
         },
-        key: const ValueKey("footer"),
+        key: const Key("footer"),
         child: SizedBox(
           width: screenWidth,
           height: screenHeight,
