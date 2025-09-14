@@ -16,20 +16,21 @@ class ProjectContainer extends StatelessWidget {
   final Color lightColor;
   final Color darkColor;
   final bool isReversed;
-  final String projectImage;
+  final List<String> projectImage;
   final String projectDetails;
 
   @override
   Widget build(BuildContext context) {
-    final projectImage = Expanded(
-        flex: 5,
+    final visual = Expanded(
+        flex: 6,
         child: Visual(
           isVisble: isVisble,
           lightColor: lightColor,
           darkColor: darkColor,
+          projectImage: projectImage,
         ));
     final aboutProject = Expanded(
-      flex: 3,
+      flex: 4,
       child: Container(
         margin: EdgeInsets.all(screenWidth * .02),
         decoration: ShapeDecoration(
@@ -41,15 +42,15 @@ class ProjectContainer extends StatelessWidget {
     final widgets = isReversed
         ? [
             aboutProject,
-            projectImage,
+            visual,
           ]
         : [
-            projectImage,
+            visual,
             aboutProject,
           ];
     return AnimatedContainer(
       duration: Durations.extralong4,
-      height: 550,
+      height: 470,
       curve: Curves.easeInOut,
       width: !isVisble ? 0 : screenWidth,
       alignment: Alignment.center,
@@ -78,5 +79,3 @@ class ProjectContainer extends StatelessWidget {
     );
   }
 }
-
-const width = 180.0;

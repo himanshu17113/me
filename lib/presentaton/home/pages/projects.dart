@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../../const.dart';
+import '../../../image_assets.dart';
 import '../../../typo.dart';
 import '../../widget/about_project.dart';
 import '../../widget/project_container.dart';
@@ -58,7 +59,7 @@ class Projects extends StatelessWidget {
                                   isVisble: visibily1 > 50,
                                   lightColor: colorScheme.inversePrimary,
                                   darkColor: colorScheme.secondaryFixed,
-                                  projectImage: 'assets/images/profile.png',
+                                  projectImage: ur,
                                   projectDetails: '',
                                 ),
                               ],
@@ -76,7 +77,7 @@ class Projects extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               AboutProject(
-                                isVisble: visibily2 > 10,
+                                isVisble: visibily2 > 10 && visibily2 < 80,
                                 label: "",
                                 description: "",
                                 onPressed: () {},
@@ -86,7 +87,7 @@ class Projects extends StatelessWidget {
                                 isVisble: visibily2 > 30,
                                 lightColor: colorScheme.tertiaryContainer,
                                 darkColor: colorScheme.tertiary,
-                                projectImage: 'assets/images/profile.png',
+                                projectImage: sb,
                                 projectDetails: '',
                               ),
                             ],
@@ -113,7 +114,7 @@ class Projects extends StatelessWidget {
                                 isVisble: visibily3 > 45,
                                 lightColor: colorScheme.secondaryContainer,
                                 darkColor: colorScheme.secondary,
-                                projectImage: 'assets/images/profile.png',
+                                projectImage: mb,
                                 projectDetails: '',
                               ),
                               AboutProject(
